@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NDLTD 下載控制台 — 構想原型（尚未動工）</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./navigation.css">
+</head>
+<body>
+  <!-- 原型標示橫幅：本頁只有示範用的勾選連動與提示視窗，沒有實際功能 -->
+  <div class="prototype-banner" role="note">
+    <span class="proto-pill">構想・尚未動工</span>
+    構想階段的介面示意，系統尚未動工 — 按鈕無實際功能，所有書目與數字皆為範例
+  </div>
+
+  <!-- 頂端連線狀態列（示意） -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <span class="loopback-badge">127.0.0.1</span>
+      <span>規劃為本機專屬控制台（預計只綁定 127.0.0.1，不對外開放）</span>
+    </div>
+    <div class="topbar-right">
+      <span class="sse-pill">
+        <span class="dot" style="background-color:#94a3b8" aria-hidden="true"></span>
+        <span>連線狀態（示意）</span>
+      </span>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 頁首（構想） -->
+    <header class="page-header">
+      <div class="page-title-group">
+        <h1>NDLTD 下載控制台</h1>
+        <p class="page-subtitle">
+          構想：登入將由使用者自行在 Edge 視窗完成（帳密不經過本工具），全文僅限個人非營利學術研究使用。本頁為介面示意，尚未動工。
+        </p>
+        <nav class="prototype-nav-row" aria-label="原型導覽">
+          <a class="prototype-nav-link" href="./ndltd-system-architecture.html">查看構想架構圖 <span aria-hidden="true">→</span></a>
+          <a class="prototype-nav-link" href="./user-guide.html">構想說明 <span aria-hidden="true">→</span></a>
+        </nav>
+      </div>
+      <div class="session-indicator">
+        <span class="dot" style="background-color:#94a3b8" aria-hidden="true"></span>
+        <span>Edge 登入狀態（示意）</span>
+      </div>
+      <div class="service-controls">
+        <button type="button" class="btn btn-secondary btn-sm">啟動 Edge</button>
+        <button type="button" class="btn btn-secondary btn-sm">重啟控制台</button>
+      </div>
+    </header>
+
+    <!-- 1. 檢索條件與送出檢索式回顯 -->
+    <section class="card" aria-labelledby="search-section-title">
+      <div class="section-header">
+        <h2 id="search-section-title" class="section-title">
+          檢索條件設定
+          <span class="tag-badge">題名檢索 .ti ＋ 完整 21 學門 .sglv1</span>
+        </h2>
+        <span class="mock-tag">版面示意</span>
+      </div>
+
+      <form action="#" novalidate>
+        <label for="keyword-input" class="search-label">標題關鍵字（比對論文標題 <code>.ti</code>）</label>
+        <div class="search-row">
+          <input
+            id="keyword-input"
+            class="search-input"
+            type="text"
+            value="身心障礙 權利"
+            placeholder="輸入標題關鍵字，例如：人工智慧 著作權 或 &quot;合理調整&quot; 勞動"
+          >
+          <button type="button" class="btn btn-primary">
+            檢索
+          </button>
+        </div>
+        <p class="field-hint">
+          空白切詞預設以 <code>and</code> 串接；以雙引號包住（如 <code>"合理調整"</code>）視為完整片語；自動移除干擾語法之括號與句點。
+        </p>
+
+        <div class="discipline-group" role="group" aria-labelledby="discipline-group-label">
+          <div class="discipline-header-row">
+            <span id="discipline-group-label" class="discipline-title">學門篩選（可複選，以 <code>or</code> 串接 <code>.sglv1</code>；全不勾則不限學門）：</span>
+            <label class="checkbox-label discipline-master-label" for="discipline-select-all">
+              <input id="discipline-select-all" type="checkbox" aria-label="全選或取消全選全部學門">
+              <span>全選／取消全選</span>
+              <span id="discipline-selected-badge" class="tag-badge">3/21</span>
+            </label>
+          </div>
+
+          <div class="discipline-grid">
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="教育學門"><span>教育學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="藝術學門"><span>藝術學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="人文學門"><span>人文學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="設計學門"><span>設計學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="社會及行為科學學門" checked><span>社會及行為科學學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="傳播學門"><span>傳播學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="商業及管理學門"><span>商業及管理學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="法律學門" checked><span>法律學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="生命科學學門"><span>生命科學學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="自然科學學門"><span>自然科學學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="數學及統計學門"><span>數學及統計學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="電算機學門"><span>電算機學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="工程學門"><span>工程學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="建築及都市規劃學門"><span>建築及都市規劃學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="農業科學學門"><span>農業科學學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="獸醫學門"><span>獸醫學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="醫藥衛生學門"><span>醫藥衛生學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="社會服務學門" checked><span>社會服務學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="民生學門"><span>民生學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="運輸服務學門"><span>運輸服務學門</span></label>
+            <label class="checkbox-label"><input class="discipline-checkbox" type="checkbox" name="discipline" value="環境保護學門"><span>環境保護學門</span></label>
+          </div>
+        </div>
+
+        <div class="query-echo-box">
+          <span class="query-echo-label">送出檢索式預覽：</span>
+          <code class="query-echo-code">("身心障礙".ti) and ("權利".ti) and (("社會及行為科學學門".sglv1) or ("法律學門".sglv1) or ("社會服務學門".sglv1))</code>
+        </div>
+      </form>
+    </section>
+
+    <!-- 多頁檢索提示面板（命中超過 50 筆時顯示；此處展示其版面） -->
+    <section class="card page-confirm-card" aria-labelledby="page-confirm-title">
+      <div class="section-header">
+        <h2 id="page-confirm-title" class="section-title">
+          查找到多頁論文清單
+          <span class="tag-badge tag-accent">共 2 頁</span>
+          <span class="mock-tag">命中超過 50 筆時才出現</span>
+        </h2>
+      </div>
+      <p class="page-confirm-desc">
+        本次檢索共命中 58 筆論文，依每頁最多 50 筆計算合計 2 頁。請判斷是否一次全部取得，或先取得第 1 頁／指定前幾頁（之後仍可隨時按「下載下一頁清單」繼續取得）：
+      </p>
+      <div class="page-confirm-actions">
+        <button type="button" class="btn btn-primary">全部取得</button>
+        <button type="button" class="btn btn-secondary">先取第 1 頁清單（前 50 筆）</button>
+        <div class="page-custom-group">
+          <label for="page-fetch-custom-input">指定取得前</label>
+          <input id="page-fetch-custom-input" class="page-num-input" type="number" min="1" value="2">
+          <span>頁</span>
+          <button type="button" class="btn btn-secondary btn-sm">載入指定頁數</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm">取消（重調條件）</button>
+      </div>
+    </section>
+
+    <!-- 2. 狀態列：命中/頁數/已載入/已選、本批已下載 X/Y、今日累計 D/20 -->
+    <section class="status-strip" aria-label="檢索與下載進度狀態列">
+      <div class="stat-box">
+        <div class="stat-label">
+          <span>檢索與分頁狀態</span>
+          <span class="mock-tag">示意數字</span>
+        </div>
+        <div class="stat-value">
+          命中 <span>58</span>・已載入 <span>50</span>・已選 <span id="status-selected-count" class="highlight-num">3</span>
+        </div>
+        <div class="stat-page-line">
+          分頁進度：已取得第 1/2 頁
+        </div>
+        <div class="stat-sub">
+          規劃：可按「下載下一頁清單」續取
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-label">
+          <span>本批佇列進度</span>
+          <span class="mock-tag">示意數字</span>
+        </div>
+        <div class="stat-value">
+          本批已下載 <span class="highlight-num">2/5</span>
+        </div>
+        <div class="stat-sub">
+          成功 2・無公開全文 1・失敗 1・剩餘 1
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-label">
+          <span>單日配額累計（上限 20 篇）</span>
+          <span class="mock-tag">示意數字</span>
+        </div>
+        <div class="stat-value">
+          今日累計 <span class="highlight-num">9/20</span>
+        </div>
+        <div class="stat-sub">
+          規劃：每日上限 20 篇，連續 2 篇異常時自動暫停
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 驗證碼與授權聲明確認區（展示等待使用者輸入時的版面） -->
+    <section class="card card-captcha-active" aria-labelledby="captcha-section-title">
+      <div class="section-header">
+        <h2 id="captcha-section-title" class="section-title">
+          驗證碼與授權聲明確認區
+          <span class="tag-badge tag-accent">全文聲明頁驗證（fulltextdeclare）</span>
+        </h2>
+        <span class="mock-tag">佔位示意（非真驗證碼）</span>
+      </div>
+
+      <div class="captcha-grid">
+        <div class="captcha-image-frame">
+          <svg class="captcha-placeholder-svg" viewBox="0 0 210 56" role="img" aria-label="驗證碼圖片佔位圖（非真實驗證碼）">
+            <rect x="1" y="1" width="208" height="54" rx="5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="14" y1="12" x2="196" y2="44" stroke="#cbd5e1" stroke-width="1.5"/>
+            <line x1="14" y1="44" x2="196" y2="12" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="52" y="16" width="106" height="24" rx="4" fill="#e2e8f0"/>
+            <text x="105" y="33" text-anchor="middle" fill="#334155" font-size="15" font-weight="700" font-family="sans-serif">驗證碼佔位圖</text>
+          </svg>
+          <span class="captcha-caption">觸發驗證時自動擷取顯示，由使用者人工判讀</span>
+        </div>
+
+        <div class="captcha-controls">
+          <form class="captcha-input-row" action="#" novalidate>
+            <label for="captcha-input" class="search-label" style="margin-bottom: 0;">輸入驗證碼：</label>
+            <input
+              id="captcha-input"
+              class="captcha-input"
+              type="text"
+              autocomplete="off"
+              placeholder="請輸入左圖字元"
+            >
+            <button type="button" class="btn btn-primary">送出驗證碼並同意聲明</button>
+            <button type="button" class="btn btn-secondary btn-sm">換一張圖</button>
+          </form>
+
+          <div class="declare-preview">
+            <span>
+              <strong>授權聲明（範例）：</strong>本電子全文僅供個人非營利學術研究之檢索、閱讀與列印，不得擅自重製、散佈、改作或公開傳輸。有驗證碼時按「送出驗證碼並同意聲明」即一併完成同意；無驗證碼時請按「我同意並下載」。
+            </span>
+            <button type="button" class="btn btn-primary btn-sm">我同意並下載</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4A. 已取得論文清單（示意） -->
+    <section class="card" aria-labelledby="acquired-section-title">
+      <div class="results-toolbar">
+        <h2 id="acquired-section-title" class="section-title">
+          已取得論文清單
+          <span class="tag-badge">書目 4 筆</span>
+          <span class="tag-badge tag-ok">已有 PDF 2 篇</span>
+          <span class="mock-tag">範例資料</span>
+        </h2>
+
+        <div class="results-actions">
+          <button type="button" class="btn btn-secondary btn-sm">重新掃描索引</button>
+          <button type="button" class="btn btn-secondary btn-sm" aria-expanded="true">收合清單 ▲</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="acquired-filter-bar">
+          <div class="filter-pills" role="group" aria-label="已取得論文篩選">
+            <button type="button" class="filter-pill active">全部 (4)</button>
+            <button type="button" class="filter-pill">已有 PDF (2)</button>
+            <button type="button" class="filter-pill">僅書目待抓 (2)</button>
+          </div>
+
+          <input
+            class="acquired-filter-input"
+            type="search"
+            placeholder="篩選已取得清單（標題／作者／代碼）…"
+            aria-label="篩選已取得清單"
+          >
+
+          <div class="results-actions">
+            <span class="selected-subtotal">
+              清單已選 <strong id="acquired-selected-count">1</strong> 筆
+            </span>
+            <button type="button" class="btn btn-primary btn-sm">下載選取書目全文</button>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-check">
+                  <input id="acquired-select-all-checkbox" type="checkbox" aria-label="全選或取消全選目前篩選顯示的未下載書目">
+                </th>
+                <th scope="col">
+                  已索引 APA 書目與唯一鍵 Handle
+                  <span class="select-all-note">（全選僅作用於未下載之書目）</span>
+                </th>
+                <th scope="col" class="col-status">本機檔案狀態／操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-check">
+                  <input class="acq-row-checkbox" type="checkbox" disabled aria-label="選取已索引論文 (ex0101)">
+                </td>
+                <td>
+                  <div class="apa-citation">【範例】王法研（2023）。身心障礙者權利公約國內法化之司法實踐研究〔碩士論文，國立臺灣大學〕。臺灣博碩士論文知識加值系統。https://hdl.handle.net/11296/ex0101</div>
+                  <div class="apa-meta-row">
+                    <span>唯一鍵 Handle：<code class="handle-code-badge">ex0101</code></span>
+                    <span>出版年：2023</span>
+                  </div>
+                </td>
+                <td class="col-status">
+                  <div class="status-cell-inner">
+                    <span class="status-badge status-done">✓ 已取得 PDF（186 頁）</span>
+                    <button type="button" class="btn btn-primary btn-sm">開啟PDF</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-check">
+                  <input class="acq-row-checkbox" type="checkbox" disabled aria-label="選取已索引論文 (ex0102)">
+                </td>
+                <td>
+                  <div class="apa-citation">【範例】林憲政（2022）。意思能力欠缺成年人之自主決定與支持性決策法制研究〔博士論文，國立政治大學〕。臺灣博碩士論文知識加值系統。https://hdl.handle.net/11296/ex0102</div>
+                  <div class="apa-meta-row">
+                    <span>唯一鍵 Handle：<code class="handle-code-badge">ex0102</code></span>
+                    <span>出版年：2022</span>
+                  </div>
+                </td>
+                <td class="col-status">
+                  <div class="status-cell-inner">
+                    <span class="status-badge status-done">✓ 已取得 PDF（312 頁）</span>
+                    <button type="button" class="btn btn-primary btn-sm">開啟PDF</button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="row-selected">
+                <td class="col-check">
+                  <input class="acq-row-checkbox" type="checkbox" checked aria-label="選取已索引論文 (ex0103)">
+                </td>
+                <td>
+                  <div class="apa-citation">【範例】張社福（2021）。身心障礙者自立生活支持服務之權利保障研究〔碩士論文，國立中正大學〕。臺灣博碩士論文知識加值系統。https://hdl.handle.net/11296/ex0103</div>
+                  <div class="apa-meta-row">
+                    <span>唯一鍵 Handle：<code class="handle-code-badge">ex0103</code></span>
+                    <span>出版年：2021</span>
+                  </div>
+                </td>
+                <td class="col-status">
+                  <div class="status-cell-inner">
+                    <span class="status-badge status-pending">僅書目（待下載）</span>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="col-check">
+                  <input class="acq-row-checkbox" type="checkbox" aria-label="選取已索引論文 (ex0104)">
+                </td>
+                <td>
+                  <div class="apa-citation">【範例】陳公行（2020）。我國身心障礙者權益保障法之政策評估〔碩士論文，國立臺北大學〕。臺灣博碩士論文知識加值系統。https://hdl.handle.net/11296/ex0104</div>
+                  <div class="apa-meta-row">
+                    <span>唯一鍵 Handle：<code class="handle-code-badge">ex0104</code></span>
+                    <span>出版年：2020</span>
+                  </div>
+                </td>
+                <td class="col-status">
+                  <div class="status-cell-inner">
+                    <span class="status-badge status-pending">檔案不在本機</span>
+                    <span class="status-reason">先前曾取得，目前 PDF 不在資料夾內</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4B. 本次檢索結果清單與「下載下一頁清單」控制 -->
+    <section class="card" aria-labelledby="results-section-title">
+      <div class="results-toolbar">
+        <h2 id="results-section-title" class="section-title">
+          本次檢索結果清單（APA 格式）
+          <span class="tag-badge">已載入 50 筆</span>
+          <span class="tag-badge">第 1/2 頁</span>
+          <span class="mock-tag">範例僅列 6 筆</span>
+        </h2>
+
+        <div class="results-actions">
+          <button type="button" class="btn btn-secondary btn-sm">恢復佇列</button>
+          <span class="selected-subtotal">
+            已選 <strong id="toolbar-selected-count">3</strong> 筆
+          </span>
+          <button type="button" class="btn btn-primary">下載選取項</button>
+        </div>
+      </div>
+
+      <div class="pagination-bar">
+        <span class="pagination-status-text">已取得第 1 頁（共 2 頁），尚有 8 筆未載入</span>
+        <div class="pagination-actions">
+          <button type="button" class="btn btn-primary btn-sm">⬇ 下載下一頁清單</button>
+          <button type="button" class="btn btn-secondary btn-sm">取得剩餘全部頁數</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-check">
+                <input id="select-all-checkbox" type="checkbox" aria-label="全選或取消全選目前已載入的論文">
+              </th>
+              <th scope="col">
+                標題／APA 書目（全選／取消全選）
+                <span class="select-all-note">（作用於已載入 50 筆）</span>
+              </th>
+              <th scope="col" class="col-status">狀態／開啟檔案</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 狀態示意：完成 -->
+            <tr>
+              <td class="col-check">
+                <input class="row-checkbox" type="checkbox" aria-label="選取第 1 筆論文 (ex0001)">
+              </td>
+              <td>
+                <div class="apa-citation">【範例】陳法研（2024）。從身心障礙者權利公約檢討合理調整義務之法制化〔碩士論文，國立臺灣大學〕。臺灣博碩士論文知識加值系統。https://hdl.handle.net/11296/ex0001</div>
+                <div class="apa-meta-row">
+                  <span>序號：#1</span>
+                  <span>第 1 頁</span>
+                  <span>唯一鍵 Handle：<code class="handle-code-badge">ex0001</code></span>
+                </div>
+              </td>
+              <td class="col-status">
+                <div class="status-cell-inner">
+                  <span class="status-badge status-done">✓ 完成</span>
+                  <span class="status-reason">狀態示意（範例）</span>
+                  <button type="button" class="btn btn-primary btn-sm">開啟PDF</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 狀態示意：完成 -->
+            <tr>
+              <td class="col-check">
+                <input class="row-checkbox" type="checkbox" aria-label="選取第 2 筆論文 (ex0002)">
+              </td>
+              <td>
+                <div class="apa-citation">【範例】林人權（2023）。身心障礙者近用司法權與程序調整機制之研究〔碩士論文，國立成功大學〕。臺灣博碩士論文知識加值系統。https://hdl.handle.net/11296/ex0002</div>
+                <div class="apa-meta-row">
+                  <span>序號：#2</span>
+                  <span>第 1 頁</span>
+                  <span>唯一鍵 Handle：<code class="handle-code-badge">ex0002</code></span>
+                </div>
+              </td>
+              <td class="col-status">
+                <div class="status-cell-inner">
+                  <span class="status-badge status-done">✓ 完成</span>
+                  <button type="button" class="btn btn-primary btn-sm">開啟PDF</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 下載中 -->
+            <tr class="row-selected">
+              <td class="col-check">
+                <input class="row-checkbox" type="checkbox" checked aria-label="選取第 3 筆論文 (ex0003)">
+              </td>
+              <td>
+                <div class="apa-citation">【範例】張社福（2023）。身心障礙者自立生活支持服務之權利保障與行政救濟〔碩士論文，國立中正大學〕。臺灣博碩士論文知識加值系統。https://hdl.handle.net/11296/ex0003</div>
+                <div class="apa-meta-row">
+                  <span>序號：#3</span>
+                  <span>第 1 頁</span>
+                  <span>唯一鍵 Handle：<code class="handle-code-badge">ex0003</code></span>
+                </div>
+              </td>
+              <td class="col-status">
+                <div class="status-cell-inner">
+                  <span class="status-badge status-running">⏳ 下載中</span>
+                  <span class="status-reason">等待聲明頁驗證碼輸入（範例）</span>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 排隊等待中 -->
+            <tr class="row-selected">
+              <td class="col-check">
+                <input class="row-checkbox" type="checkbox" checked aria-label="選取第 4 筆論文 (ex0004)">
+              </td>
+              <td>
+                <div class="apa-citation">【範例】黃勞法（2025）。身心障礙者定額進用制度與職場反歧視救濟〔碩士論文，國立中興大學〕。臺灣博碩士論文知識加值系統。https://hdl.handle.net/11296/ex0004</div>
+                <div class="apa-meta-row">
+                  <span>序號：#4</span>
+                  <span>第 1 頁</span>
+                  <span>唯一鍵 Handle：<code class="handle-code-badge">ex0004</code></span>
+                </div>
+              </td>
+              <td class="col-status">
+                <div class="status-cell-inner">
+                  <span class="status-badge status-pending">排隊等待中</span>
+                  <span class="status-reason">已排入佇列</span>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 失敗 -->
+            <tr class="row-selected">
+              <td class="col-check">
+                <input class="row-checkbox" type="checkbox" checked aria-label="選取第 5 筆論文 (ex0005)">
+              </td>
+              <td>
+                <div class="apa-citation">【範例】李社工（2020）。精神障礙者社區支持服務與強制住院審查制度之探討〔碩士論文，東吳大學〕。臺灣博碩士論文知識加值系統。https://hdl.handle.net/11296/ex0005</div>
+                <div class="apa-meta-row">
+                  <span>序號：#5</span>
+                  <span>第 1 頁</span>
+                  <span>唯一鍵 Handle：<code class="handle-code-badge">ex0005</code></span>
+                </div>
+              </td>
+              <td class="col-status">
+                <div class="status-cell-inner">
+                  <span class="status-badge status-fail">✕ 失敗</span>
+                  <span class="status-reason">PDF 結構校驗未通過（範例）</span>
+                  <button type="button" class="btn btn-secondary btn-sm">重試</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- 無公開全文 -->
+            <tr>
+              <td class="col-check">
+                <input class="row-checkbox" type="checkbox" aria-label="選取第 6 筆論文 (ex0006)">
+              </td>
+              <td>
+                <div class="apa-citation">【範例】吳公行（2021）。我國實踐身心障礙者權利公約之公民參與機制〔碩士論文，國立臺北大學〕。臺灣博碩士論文知識加值系統。https://hdl.handle.net/11296/ex0006</div>
+                <div class="apa-meta-row">
+                  <span>序號：#6</span>
+                  <span>第 1 頁</span>
+                  <span>唯一鍵 Handle：<code class="handle-code-badge">ex0006</code></span>
+                </div>
+              </td>
+              <td class="col-status">
+                <div class="status-cell-inner">
+                  <span class="status-badge status-unavail">無公開全文</span>
+                  <span class="status-reason">未授權或延後公開電子全文</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      NDLTD 下載控制台 構想原型（尚未動工）｜所有書目（<code>ex0001</code>–<code>ex0006</code>、<code>ex0101</code>–<code>ex0104</code>）、驗證碼與統計數字均為版面展示用之範例資料。
+    </footer>
+  </main>
+
+  <!-- 原型提示視窗：按任何按鈕時顯示 -->
+  <div id="proto-toast-backdrop" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="proto-toast-title" aria-describedby="proto-toast-detail" hidden>
+    <div class="modal-dialog">
+      <p id="proto-toast-title" class="modal-title">構想展示，尚未動工</p>
+      <p id="proto-toast-detail" class="modal-detail">目前只是介面示意，沒有實際功能，也不會連線到 NDLTD。</p>
+      <button id="proto-toast-close" type="button" class="btn btn-primary">確定</button>
+    </div>
+  </div>
+
+  <script src="./prototype.js"></script>
+</body>
+</html>

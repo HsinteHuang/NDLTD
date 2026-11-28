@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NDLTD 下載控制台 — 構想說明（尚未動工）</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./navigation.css">
+  <style>
+    .guide { max-width: 960px; }
+    .guide .card h2 { margin: 0 0 12px; font-size: 20px; }
+    .guide .card h3 { margin: 20px 0 8px; font-size: 16px; }
+    .guide .card p, .guide .card li { line-height: 1.75; color: #334155; }
+    .guide .card p { margin: 0 0 10px; }
+    .guide .card ol, .guide .card ul { margin: 0 0 10px; padding-left: 1.5em; }
+    .guide .card li { margin-bottom: 6px; }
+    .guide code { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 4px; padding: 0 5px; font-size: 0.92em; }
+    .guide-table { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 14.5px; }
+    .guide-table th, .guide-table td { border: 1px solid #dbe2ea; padding: 9px 12px; text-align: left; vertical-align: top; line-height: 1.6; }
+    .guide-table thead th { background: #f8fafc; font-weight: 700; }
+    .guide-table td:first-child { white-space: nowrap; font-weight: 600; }
+    .guide-note { background: #fffbeb; border-left: 4px solid #f59e0b; border-radius: 6px; padding: 10px 14px; margin: 0 0 12px; color: #78350f; line-height: 1.7; }
+    .guide-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .guide-toc a { display: inline-block; padding: 4px 12px; border: 1px solid #cbd5e1; border-radius: 999px; background: #fff; color: #1e3a8a; text-decoration: none; font-size: 14px; }
+    .guide-toc a:hover { background: #eff6ff; }
+    .guide-updated { font-size: 13px; color: #64748b; }
+    @media (max-width: 640px) { .guide-table td:first-child { white-space: normal; } }
+  </style>
+</head>
+<body>
+  <div class="prototype-banner" role="note">
+    <span class="proto-pill">構想・尚未動工</span>
+    本頁說明的是規劃中的構想，系統尚未開始開發
+  </div>
+
+  <main class="container guide">
+    <header class="page-header">
+      <div class="page-title-group">
+        <h1>NDLTD 下載控制台 構想說明</h1>
+        <p class="page-subtitle">一個協助查找臺灣博碩士論文的本機輔助工具構想。目前只有介面示意與架構規劃，<strong>尚未動工</strong>。</p>
+        <nav class="prototype-nav-row" aria-label="原型導覽">
+          <a class="prototype-nav-link" href="./index.html"><span aria-hidden="true">←</span> 返回控制台首頁</a>
+          <a class="prototype-nav-link" href="./ndltd-system-architecture.html">查看構想架構圖 <span aria-hidden="true">→</span></a>
+        </nav>
+        <p class="guide-updated">最後更新：2026-11-28（台灣時間 UTC+8）</p>
+      </div>
+    </header>
+
+    <section class="card" aria-label="目錄">
+      <ul class="guide-toc">
+        <li><a href="#status">目前狀態</a></li>
+        <li><a href="#idea">構想概要</a></li>
+        <li><a href="#preview">預覽介面示意</a></li>
+        <li><a href="#features">規劃功能</a></li>
+        <li><a href="#principles">規劃中的限制與安全原則</a></li>
+        <li><a href="#tech">預計使用的技術</a></li>
+        <li><a href="#files">本資料夾的檔案</a></li>
+      </ul>
+    </section>
+
+    <section class="card" id="status">
+      <h2>目前狀態</h2>
+      <p class="guide-note"><strong>構想階段，尚未動工。</strong>目前只有靜態的介面示意和系統架構規劃，沒有任何可以執行的程式，也不會連線到 NDLTD。</p>
+      <p>畫面中的書目、驗證碼與下載數字都是示意用的範例，不代表實際成果。</p>
+    </section>
+
+    <section class="card" id="idea">
+      <h2>構想概要</h2>
+      <p>在「臺灣博碩士論文知識加值系統（NDLTD）」查找論文時，檢索、整理書目和下載全文需要反覆操作。這個構想是做一個<strong>只在自己電腦上執行</strong>的控制台，把這些步驟集中在同一個畫面：</p>
+      <ul>
+        <li>以標題關鍵字搭配學門篩選檢索論文。</li>
+        <li>以 APA 格式列出檢索結果，並記住已取得的書目與全文。</li>
+        <li>勾選論文後排入下載；遇到驗證碼或授權聲明時，由使用者本人判讀與確認。</li>
+      </ul>
+    </section>
+
+    <section class="card" id="preview">
+      <h2>預覽介面示意</h2>
+      <ol>
+        <li>線上預覽：網址為 <code>https://hsintehuang.github.io/NDLTD/</code>，開啟後即為 <a href="./index.html">控制台首頁</a>。</li>
+        <li>離線預覽：把本資料夾的檔案放在同一個資料夾，用瀏覽器開啟 <a href="./index.html">index.html</a>。</li>
+        <li>畫面呈現規劃中的版面：檢索條件與 21 學門、多頁提示、下載狀態列、驗證碼與授權聲明區、已取得論文清單及檢索結果。</li>
+        <li>勾選學門或論文時，全選框與已選筆數會跟著變動；按任何按鈕只會跳出「構想展示，尚未動工」提示，不會連線或送出資料。</li>
+      </ol>
+      <p>預覽無須安裝軟體或登入。</p>
+    </section>
+
+    <section class="card" id="features">
+      <h2>規劃功能</h2>
+      <p>以下都是<strong>規劃中</strong>的功能，尚未開發：</p>
+      <table class="guide-table">
+        <thead><tr><th scope="col">功能</th><th scope="col">構想內容</th></tr></thead>
+        <tbody>
+          <tr><td>題名與學門檢索</td><td>輸入標題關鍵字（空白分隔視為 <code>and</code>，完整片語加雙引號），可複選 NDLTD 官方 21 學門，並可全選或取消全選。</td></tr>
+          <tr><td>多頁結果處理</td><td>命中超過 50 筆時先顯示總筆數與頁數，由使用者決定全部取得、只取第 1 頁或指定頁數，之後可再逐頁續取。</td></tr>
+          <tr><td>APA 書目清單</td><td>以 APA 格式列出檢索結果，可勾選、全選並查看已選筆數。</td></tr>
+          <tr><td>已取得論文清單</td><td>記錄曾取得的書目與本機 PDF，避免重複檢索與下載。</td></tr>
+          <tr><td>人工驗證與授權確認</td><td>登入、驗證碼和授權聲明都由使用者本人在畫面上處理，程式不代為判讀。</td></tr>
+          <tr><td>全文下載與進度</td><td>將勾選的論文排入下載，顯示進度、失敗原因與每日下載篇數，失敗項目可重試。</td></tr>
+          <tr><td>開啟 PDF</td><td>下載並通過檢查的 PDF 可直接從控制台開啟閱讀。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="principles">
+      <h2>規劃中的限制與安全原則</h2>
+      <ul>
+        <li><strong>每日下載上限</strong>：預計每天最多下載 20 篇全文，避免對國圖網站造成負擔。</li>
+        <li><strong>異常自動暫停</strong>：預計連續下載異常時自動暫停，由使用者確認後再繼續。</li>
+        <li><strong>驗證碼不自動破解</strong>：一律由使用者人工判讀輸入。</li>
+        <li><strong>只在本機運作</strong>：預計只綁定本機位址 <code>127.0.0.1</code>，不對外開放；帳號密碼直接在國圖網站輸入，不經過本工具。</li>
+        <li><strong>著作權</strong>：電子全文僅供個人非營利學術研究之檢索、閱讀與列印，不得重製、散佈、改作或公開傳輸。</li>
+      </ul>
+    </section>
+
+    <section class="card" id="tech">
+      <h2>預計使用的技術</h2>
+      <table class="guide-table">
+        <thead><tr><th scope="col">項目</th><th scope="col">構想中的用途</th></tr></thead>
+        <tbody>
+          <tr><td>Windows ＋ Microsoft Edge</td><td>在本機開啟 NDLTD，由使用者自行登入及輸入驗證碼。</td></tr>
+          <tr><td>Node.js</td><td>執行本機服務。</td></tr>
+          <tr><td><code>playwright-core</code></td><td>操作已安裝的 Edge 進行檢索、書目匯出與下載。</td></tr>
+          <tr><td>HTML、CSS、JavaScript</td><td>控制台畫面。</td></tr>
+        </tbody>
+      </table>
+      <p>構想中的工具日常使用不需要 AI 服務、GPU 或 AI API 額度。</p>
+    </section>
+
+    <section class="card" id="files">
+      <h2>本資料夾的檔案</h2>
+      <table class="guide-table">
+        <thead><tr><th scope="col">檔案</th><th scope="col">內容</th></tr></thead>
+        <tbody>
+          <tr><td><code>index.html</code></td><td>控制台介面示意（靜態畫面）</td></tr>
+          <tr><td><code>user-guide.html</code></td><td>構想說明（本頁）</td></tr>
+          <tr><td><code>ndltd-system-architecture.html</code></td><td>構想架構圖</td></tr>
+          <tr><td><code>README.md</code></td><td>構想說明（Markdown 版）</td></tr>
+          <tr><td><code>prototype.js</code></td><td>示範用的勾選連動與提示視窗</td></tr>
+          <tr><td><code>styles.css</code>、<code>navigation.css</code></td><td>版面與導覽按鈕樣式</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="page-footer">
+      NDLTD 下載控制台 構想說明（尚未動工）
+    </footer>
+  </main>
+</body>
+</html>

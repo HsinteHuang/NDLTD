@@ -1,0 +1,28 @@
+.prototype-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 44px;
+  margin-block: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  box-sizing: border-box;
+  border: 1px solid #235684;
+  border-radius: 0.65rem;
+  background: linear-gradient(135deg, #255e91, #143b60);
+  color: #fff;
+  box-shadow: 0 2px 5px #143b6033;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.prototype-nav-link:hover {
+  background: #123551;
+  color: #fff;
+  box-shadow: 0 3px 8px #143b604d;
+}
+
+.prototype-nav-link:focus-visible {
+  outline: 2px solid #235684;
+  outline-offset: 3px;
+}

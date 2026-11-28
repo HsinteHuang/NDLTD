@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NDLTD 下載控制台構想架構（尚未動工）</title>
+<link rel="stylesheet" href="./navigation.css">
+<style>
+body{margin:0;background:#eef3f8;color:#152638;font:16px system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:24px}
+h1{margin:0 0 8px} p{margin:0 0 16px;color:#42556b}
+.figure{overflow:auto;background:white;border:1px solid #ccd7e4;border-radius:16px}
+svg{display:block;width:100%;min-width:730px;height:auto}
+text{fill:#152638;font-family:system-ui,sans-serif;text-anchor:middle}
+.title{font-size:19px;font-weight:700}.sub{font-size:14px}.label{font-size:13px;fill:#42556b}
+.node{fill:#fff;stroke:#6585a5;stroke-width:2}.core{fill:#e4efff;stroke:#36679a}
+.edge{fill:none;stroke:#43627f;stroke-width:2;marker-end:url(#arrow)}
+.both{marker-start:url(#arrow)}
+</style>
+<main>
+<nav aria-label="原型導覽" style="display:flex;flex-wrap:wrap;gap:10px"><a class="prototype-nav-link" href="./index.html"><span aria-hidden="true">←</span> 返回控制台首頁</a><a class="prototype-nav-link" href="./user-guide.html">構想說明 <span aria-hidden="true">→</span></a></nav>
+<h1>NDLTD 下載控制台構想架構</h1>
+<p><strong>構想階段，尚未動工。</strong>下圖是規劃中的系統架構，目前沒有任何可執行的程式。</p>
+<div class="figure">
+<svg viewBox="0 0 1000 690" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">NDLTD 本機控制台與外部網站構想架構圖（尚未動工）</title>
+<desc id="diagram-desc">構想中，使用者操作本機控制台並在 Edge 登入。控制台經 Node.js、序列執行器及 Playwright 驅動 Edge 存取 NDLTD。下載檔案經校驗後保存並登記於本機索引，可在 Edge 新視窗開啟 PDF。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#43627f"/></marker></defs>
+<rect x="28" y="110" width="944" height="460" rx="20" fill="#f3f7fb" stroke="#9ab1c8" stroke-dasharray="7 5"/>
+<text class="title" x="128" y="140">本機 Windows 電腦</text>
+<path class="edge" d="M500 71V152"/>
+<path class="edge both" d="M500 220V270"/>
+<path class="edge" d="M390 342V372H270V394"/>
+<path class="edge" d="M610 342V372H750V394"/>
+<path class="edge both" d="M270 454V489"/>
+<path class="edge" d="M750 454V489"/>
+<path class="edge both" d="M270 546V612"/>
+<path class="edge" d="M435 425H565"/>
+<path class="edge" stroke-dasharray="5 4" d="M350 47H80V517H104"/>
+<text class="label" x="152" y="39">使用者自行登入 Edge</text>
+<text class="label" x="610" y="101">輸入條件、勾選、手動驗證</text>
+<text class="label" x="664" y="251">操作請求 ↔ 快照、SSE、驗證碼畫面</text>
+<text class="label" x="320" y="364">檢索、下載排程</text>
+<text class="label" x="720" y="364">結果狀態、開檔請求</text>
+<text class="label" x="500" y="415">下載檔案</text>
+<text class="label" x="395" y="480">控制與讀取頁面</text>
+<text class="label" x="865" y="480">核對論文代碼</text>
+<text class="label" x="355" y="588">網站互動</text>
+<rect class="node" x="350" y="25" width="300" height="46" rx="10"/><text class="title" x="500" y="55">使用者</text>
+<rect class="node core" x="310" y="154" width="380" height="66" rx="10"/><text class="title" x="500" y="181">控制台網頁</text><text class="sub" x="500" y="204">題名與 21 學門檢索、已取得清單、APA 清單及進度</text>
+<rect class="node core" x="310" y="272" width="380" height="70" rx="10"/><text class="title" x="500" y="300">Node.js 本機伺服器 · 127.0.0.1</text><text class="sub" x="500" y="324">工作階段驗證、API、快照與 SSE</text>
+<rect class="node" x="105" y="396" width="330" height="58" rx="10"/><text class="title" x="270" y="420">序列執行器與 Playwright</text><text class="sub" x="270" y="441">分頁匯出、永久網址對帳、人工驗證暫停</text>
+<rect class="node" x="565" y="396" width="370" height="58" rx="10"/><text class="title" x="750" y="420">檔案與下載紀錄</text><text class="sub" x="750" y="441">解 ZIP、校驗 PDF、已取得索引、每日配額</text>
+<rect class="node" x="105" y="491" width="330" height="55" rx="10"/><text class="title" x="270" y="525">受控 Edge 視窗</text>
+<rect class="node" x="565" y="491" width="370" height="55" rx="10"/><text class="title" x="750" y="525">Edge 新視窗 · 開啟 PDF</text>
+<rect x="105" y="614" width="330" height="55" rx="10" fill="#fff3dc" stroke="#9c6b29" stroke-width="2"/><text class="title" x="270" y="638">國圖 NDLTD · 外部網站</text><text class="sub" x="270" y="657">檢索、書目匯出、全文與授權聲明</text>
+</svg>
+</div>
+</main>
+</html>
