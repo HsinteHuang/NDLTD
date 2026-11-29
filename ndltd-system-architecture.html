@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NDLTD 下載控制台構想架構（尚未動工）</title>
@@ -8,6 +9,7 @@
 body{margin:0;background:#eef3f8;color:#152638;font:16px system-ui,sans-serif}
 main{max-width:1040px;margin:auto;padding:24px}
 h1{margin:0 0 8px} p{margin:0 0 16px;color:#42556b}
+.prototype-nav-row{display:flex;flex-wrap:wrap;gap:10px}
 .figure{overflow:auto;background:white;border:1px solid #ccd7e4;border-radius:16px}
 svg{display:block;width:100%;min-width:730px;height:auto}
 text{fill:#152638;font-family:system-ui,sans-serif;text-anchor:middle}
@@ -16,8 +18,10 @@ text{fill:#152638;font-family:system-ui,sans-serif;text-anchor:middle}
 .edge{fill:none;stroke:#43627f;stroke-width:2;marker-end:url(#arrow)}
 .both{marker-start:url(#arrow)}
 </style>
+</head>
+<body>
 <main>
-<nav aria-label="原型導覽" style="display:flex;flex-wrap:wrap;gap:10px"><a class="prototype-nav-link" href="./index.html"><span aria-hidden="true">←</span> 返回控制台首頁</a><a class="prototype-nav-link" href="./user-guide.html">構想說明 <span aria-hidden="true">→</span></a></nav>
+<nav class="prototype-nav-row" aria-label="原型導覽"><a class="prototype-nav-link" href="./index.html"><span aria-hidden="true">←</span> 返回控制台首頁</a><a class="prototype-nav-link" href="./user-guide.html">構想說明 <span aria-hidden="true">→</span></a></nav>
 <h1>NDLTD 下載控制台構想架構</h1>
 <p><strong>構想階段，尚未動工。</strong>下圖是規劃中的系統架構，目前沒有任何可執行的程式。</p>
 <div class="figure">
@@ -56,4 +60,5 @@ text{fill:#152638;font-family:system-ui,sans-serif;text-anchor:middle}
 </svg>
 </div>
 </main>
+</body>
 </html>

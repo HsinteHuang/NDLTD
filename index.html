@@ -547,14 +547,14 @@
     </footer>
   </main>
 
-  <!-- 原型提示視窗：按任何按鈕時顯示 -->
-  <div id="proto-toast-backdrop" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="proto-toast-title" aria-describedby="proto-toast-detail" hidden>
-    <div class="modal-dialog">
-      <p id="proto-toast-title" class="modal-title">構想展示，尚未動工</p>
-      <p id="proto-toast-detail" class="modal-detail">目前只是介面示意，沒有實際功能，也不會連線到 NDLTD。</p>
-      <button id="proto-toast-close" type="button" class="btn btn-primary">確定</button>
-    </div>
-  </div>
+  <!-- 原型提示視窗：按任何按鈕時顯示（使用原生 <dialog> 與 closedby="any"） -->
+  <dialog id="proto-toast-dialog" class="modal-dialog" closedby="any" aria-labelledby="proto-toast-title" aria-describedby="proto-toast-detail">
+    <h2 id="proto-toast-title" class="modal-title">構想展示，尚未動工</h2>
+    <p id="proto-toast-detail" class="modal-detail">目前只是介面示意，沒有實際功能，也不會連線到 NDLTD。</p>
+    <form method="dialog">
+      <button id="proto-toast-close" type="submit" class="btn btn-primary" autofocus>確定</button>
+    </form>
+  </dialog>
 
   <script src="./prototype.js"></script>
 </body>
