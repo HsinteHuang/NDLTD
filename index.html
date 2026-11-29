@@ -239,58 +239,57 @@
 
     <!-- 4A. 已取得論文清單（示意） -->
     <section class="card" aria-labelledby="acquired-section-title">
-      <div class="results-toolbar">
-        <h2 id="acquired-section-title" class="section-title">
-          已取得論文清單
-          <span class="tag-badge">書目 4 筆</span>
-          <span class="tag-badge tag-ok">已有 PDF 2 篇</span>
-          <span class="mock-tag">範例資料</span>
-        </h2>
+      <details class="acquired-details" open>
+        <summary class="acquired-summary">
+          <h2 id="acquired-section-title" class="section-title">
+            已取得論文清單
+            <span class="tag-badge">書目 4 筆</span>
+            <span class="tag-badge tag-ok">已有 PDF 2 篇</span>
+            <span class="mock-tag">範例資料</span>
+          </h2>
+          <span class="btn btn-secondary btn-sm acquired-toggle-indicator" aria-hidden="true"></span>
+        </summary>
 
-        <div class="results-actions">
-          <button type="button" class="btn btn-secondary btn-sm">重新掃描索引</button>
-          <button type="button" class="btn btn-secondary btn-sm" aria-expanded="true">收合清單 ▲</button>
-        </div>
-      </div>
+        <div class="acquired-details-body">
+          <div class="acquired-filter-bar">
+            <div class="filter-pills" role="group" aria-label="已取得論文篩選">
+              <button type="button" class="filter-pill active" data-acq-filter="all" aria-pressed="true">全部 (4)</button>
+              <button type="button" class="filter-pill" data-acq-filter="has-pdf" aria-pressed="false">已有 PDF (2)</button>
+              <button type="button" class="filter-pill" data-acq-filter="pending" aria-pressed="false">僅書目待抓 (2)</button>
+            </div>
 
-      <div>
-        <div class="acquired-filter-bar">
-          <div class="filter-pills" role="group" aria-label="已取得論文篩選">
-            <button type="button" class="filter-pill active">全部 (4)</button>
-            <button type="button" class="filter-pill">已有 PDF (2)</button>
-            <button type="button" class="filter-pill">僅書目待抓 (2)</button>
+            <input
+              id="acquired-filter-input"
+              class="acquired-filter-input"
+              type="search"
+              placeholder="篩選已取得清單（標題／作者／代碼）…"
+              aria-label="篩選已取得清單"
+            >
+
+            <div class="results-actions">
+              <button type="button" class="btn btn-secondary btn-sm">重新掃描索引</button>
+              <span class="selected-subtotal">
+                清單已選 <strong id="acquired-selected-count">1</strong> 筆
+              </span>
+              <button type="button" class="btn btn-primary btn-sm">下載選取書目全文</button>
+            </div>
           </div>
 
-          <input
-            class="acquired-filter-input"
-            type="search"
-            placeholder="篩選已取得清單（標題／作者／代碼）…"
-            aria-label="篩選已取得清單"
-          >
-
-          <div class="results-actions">
-            <span class="selected-subtotal">
-              清單已選 <strong id="acquired-selected-count">1</strong> 筆
-            </span>
-            <button type="button" class="btn btn-primary btn-sm">下載選取書目全文</button>
-          </div>
-        </div>
-
-        <div class="table-wrapper">
-          <table class="results-table">
-            <thead>
-              <tr>
-                <th scope="col" class="col-check">
-                  <input id="acquired-select-all-checkbox" type="checkbox" aria-label="全選或取消全選目前篩選顯示的未下載書目">
-                </th>
-                <th scope="col">
-                  已索引 APA 書目與唯一鍵 Handle
-                  <span class="select-all-note">（全選僅作用於未下載之書目）</span>
-                </th>
-                <th scope="col" class="col-status">本機檔案狀態／操作</th>
-              </tr>
-            </thead>
-            <tbody>
+          <div class="table-wrapper">
+            <table class="results-table" id="acquired-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-check">
+                    <input id="acquired-select-all-checkbox" type="checkbox" aria-label="全選或取消全選目前篩選顯示的未下載書目">
+                  </th>
+                  <th scope="col">
+                    已索引 APA 書目與唯一鍵 Handle
+                    <span class="select-all-note">（全選僅作用於未下載之書目）</span>
+                  </th>
+                  <th scope="col" class="col-status">本機檔案狀態／操作</th>
+                </tr>
+              </thead>
+              <tbody id="acquired-table-body">
               <tr>
                 <td class="col-check">
                   <input class="acq-row-checkbox" type="checkbox" disabled aria-label="選取已索引論文 (ex0101)">
@@ -362,10 +361,14 @@
                   </div>
                 </td>
               </tr>
-            </tbody>
-          </table>
+                <tr id="acquired-empty-row" hidden>
+                  <td colspan="3" class="empty-placeholder">沒有符合篩選條件的範例書目</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
+      </details>
     </section>
 
     <!-- 4B. 本次檢索結果清單與「下載下一頁清單」控制 -->
@@ -544,7 +547,7 @@
 
     <footer class="page-footer">
       NDLTD 下載控制台 構想原型（尚未動工）｜所有書目（<code>ex0001</code>–<code>ex0006</code>、<code>ex0101</code>–<code>ex0104</code>）、驗證碼與統計數字均為版面展示用之範例資料。<br>
-      最後更新：2026-11-29 23:27（台灣時間 UTC+8）
+      最後更新：2026-11-29 23:42（台灣時間 UTC+8）
     </footer>
   </main>
 

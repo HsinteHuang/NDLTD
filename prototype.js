@@ -79,6 +79,109 @@
     true
   );
 
+  /* ---------- 檢索式預覽即時連動 ---------- */
+
+  const keywordInput = document.getElementById("keyword-input");
+  const queryEchoCode = document.querySelector(".query-echo-code");
+  const disciplineCheckboxes = [...document.querySelectorAll(".discipline-checkbox")];
+  const disciplineMaster = document.getElementById("discipline-select-all");
+
+  function parseKeywords(raw) {
+    const terms = [];
+    const regex = /"([^"]+)"|(\S+)/g;
+    let match;
+    while ((match = regex.exec(raw)) !== null) {
+      const cleaned = (match[1] ?? match[2]).replace(/[()（）.。]/g, "").trim();
+      if (cleaned) {
+        terms.push(`("${cleaned}".ti)`);
+      }
+    }
+    return terms;
+  }
+
+  function updateQueryEcho() {
+    if (!queryEchoCode) {
+      return;
+    }
+    const titleTerms = keywordInput ? parseKeywords(keywordInput.value) : [];
+    const discTerms = disciplineCheckboxes
+      .filter((cb) => cb.checked)
+      .map((cb) => `("${cb.value}".sglv1)`);
+
+    const parts = [];
+    if (titleTerms.length > 0) {
+      parts.push(titleTerms.join(" and "));
+    }
+    if (discTerms.length > 0) {
+      const discExpr = discTerms.length === 1 ? discTerms[0] : `(${discTerms.join(" or ")})`;
+      parts.push(discExpr);
+    }
+
+    queryEchoCode.textContent =
+      parts.length > 0 ? parts.join(" and ") : "（請輸入標題關鍵字或勾選學門）";
+  }
+
+  if (keywordInput) {
+    keywordInput.addEventListener("input", updateQueryEcho);
+  }
+  if (disciplineMaster) {
+    disciplineMaster.addEventListener("change", updateQueryEcho);
+  }
+  for (const cb of disciplineCheckboxes) {
+    cb.addEventListener("change", updateQueryEcho);
+  }
+  updateQueryEcho();
+
+  /* ---------- 已取得清單篩選示範 ---------- */
+
+  const filterPills = [...document.querySelectorAll(".filter-pill[data-acq-filter]")];
+  const acquiredFilterInput = document.getElementById("acquired-filter-input");
+  const acquiredRows = [...document.querySelectorAll("#acquired-table-body tr:not(#acquired-empty-row)")];
+  const acquiredEmptyRow = document.getElementById("acquired-empty-row");
+  let activeAcqFilter = "all";
+
+  function applyAcquiredFilter() {
+    if (acquiredRows.length === 0) {
+      return;
+    }
+    const query = acquiredFilterInput ? acquiredFilterInput.value.trim().toLowerCase() : "";
+    let visibleCount = 0;
+
+    for (const row of acquiredRows) {
+      const hasPdf = row.querySelector(".status-done") !== null;
+      const matchesTab =
+        activeAcqFilter === "all" ||
+        (activeAcqFilter === "has-pdf" && hasPdf) ||
+        (activeAcqFilter === "pending" && !hasPdf);
+      const matchesText = !query || row.textContent.toLowerCase().includes(query);
+      const visible = matchesTab && matchesText;
+      row.hidden = !visible;
+      if (visible) {
+        visibleCount++;
+      }
+    }
+
+    if (acquiredEmptyRow) {
+      acquiredEmptyRow.hidden = visibleCount > 0;
+    }
+  }
+
+  for (const pill of filterPills) {
+    pill.addEventListener("click", () => {
+      activeAcqFilter = pill.dataset.acqFilter || "all";
+      for (const p of filterPills) {
+        const isActive = p === pill;
+        p.classList.toggle("active", isActive);
+        p.setAttribute("aria-pressed", String(isActive));
+      }
+      applyAcquiredFilter();
+    });
+  }
+
+  if (acquiredFilterInput) {
+    acquiredFilterInput.addEventListener("input", applyAcquiredFilter);
+  }
+
   /* ---------- 原型提示視窗（原生 <dialog>） ---------- */
 
   const dialog = document.getElementById("proto-toast-dialog");
@@ -99,7 +202,7 @@
     }
   }
 
-  for (const btn of document.querySelectorAll("main button")) {
+  for (const btn of document.querySelectorAll("main button:not(.filter-pill)")) {
     btn.addEventListener("click", (event) => {
       event.preventDefault();
       showNotice(btn.textContent.replace(/\s+/g, " ").trim());
