@@ -1,6 +1,6 @@
 # 工作進度與對話交接紀錄（Note.md）
 
-**最後更新：2026-11-29 23:59（台灣時間 UTC+8）**
+**最後更新：2026-11-30 00:02（台灣時間 UTC+8）**
 
 ## 目前專案狀態
 
@@ -38,6 +38,8 @@
    - **GitHub Actions 部署**：
      - 若改用 Angular，建議透過 `.github/workflows/deploy.yml` 搭配 GitHub Pages（**Settings → Pages → Source** 改選 **GitHub Actions**）自動執行 `ng build` 並發佈；亦可選擇本機編譯輸出至 `docs/`，但較繁瑣。
      - 在尚未改框架前（目前純 HTML/CSS/JS），也可先切換為 GitHub Actions 直接上傳靜態檔部署，未來改用框架時只需在同一個 workflow 加入編譯步驟即可無縫銜接。
+   - **框架與外觀差異**：
+     - 單就 Angular 框架本身不會改變外觀（只要沿用現有 `styles.css` 即可與目前完全相同）；真正會改變視覺風格與互動手感（水波紋、浮動標籤、Material 表格／分頁等）的是是否引入 **Material Design（Angular Material）** 元件庫。
 
 ## 下次對話接續建議
 
