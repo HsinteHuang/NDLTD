@@ -1,6 +1,6 @@
 # 工作進度與對話交接紀錄（Note.md）
 
-**最後更新：2026-11-29 23:42（台灣時間 UTC+8）**
+**最後更新：2026-11-29 23:59（台灣時間 UTC+8）**
 
 ## 目前專案狀態
 
@@ -20,7 +20,7 @@
 1. **檢查專案與目錄結構**
    - 確認為單層靜態原型專案，所有 HTML 頁面互相連結與靜態資源引用皆正常。
 
-2. **依據 Google Chrome Modern Web Guidance 翻新原型**（Commit `6f092b8` 與後續強化）
+2. **依據 Google Chrome Modern Web Guidance 翻新原型**（Commit `6f092b8`、`110d5ac`）
    - **原生 `<dialog>` 與 Top-layer 動畫**：
      - [index.html](index.html) 將提示視窗改為原生 `<dialog id="proto-toast-dialog" class="modal-dialog" closedby="any">`，搭配 `<form method="dialog">` 與 `autofocus`。
      - [styles.css](styles.css) 採用 `dialog.modal-dialog:modal` 與 `::backdrop`（`overscroll-behavior: contain` + `overflow: hidden`），並加入 `@starting-style`、`transition-behavior: allow-discrete`、`overlay` 過渡與 `prefers-reduced-motion` 支援。
@@ -33,6 +33,12 @@
      - [ndltd-system-architecture.html](ndltd-system-architecture.html) 補齊 `<head>`、`<body>` 與導覽列樣式；三頁頁尾皆加上更新日期時間。
    - **驗證**：`node --check prototype.js` 與 `npx --yes modern-web-guidance@latest legacy-scan` 皆通過（`0 findings`）。
 
+3. **技術與部署評估紀錄（GitHub Pages / Angular + Material Design）**
+   - **Angular + Angular Material（MDC Web）可行性**：編譯後產出純靜態 HTML/CSS/JS，可在 **GitHub Pages** 正常運作；部署時需注意 `--base-href=/NDLTD/` 子路徑設定，以及 SPA 路由重新整理 404 問題（可用 `withHashLocation()` 或複製 `404.html` 解決）。
+   - **GitHub Actions 部署**：
+     - 若改用 Angular，建議透過 `.github/workflows/deploy.yml` 搭配 GitHub Pages（**Settings → Pages → Source** 改選 **GitHub Actions**）自動執行 `ng build` 並發佈；亦可選擇本機編譯輸出至 `docs/`，但較繁瑣。
+     - 在尚未改框架前（目前純 HTML/CSS/JS），也可先切換為 GitHub Actions 直接上傳靜態檔部署，未來改用框架時只需在同一個 workflow 加入編譯步驟即可無縫銜接。
+
 ## 下次對話接續建議
 
-- 目前靜態原型已完成現代化翻修與示範互動，若準備進入實際開發階段，可開始規劃 Node.js 本機伺服器（綁定 `127.0.0.1`）與 `playwright-core` 驅動 Edge 的專案骨架。
+- 目前靜態原型已完成現代化翻修與示範互動，若準備進入實際開發階段，可開始規劃 Node.js 本機伺服器（綁定 `127.0.0.1`）與 `playwright-core` 驅動 Edge 的專案骨架，或決定是否導入 Angular + Angular Material 與 GitHub Actions 自動部署流程。
